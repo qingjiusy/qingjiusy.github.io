@@ -112,7 +112,7 @@
     "keywords": ["java"],
     
     "mainEntityOfPage": "true",
-    "wordCount": "13769"
+    "wordCount": "14215"
   }]
   </script>
 
@@ -600,7 +600,7 @@
 <div class="flex flex-row flex-wrap items-center">
   
   
-  <time datetime="2026-10-25T00:00:00&#43;00:00">25 October 2026</time><span class="px-2 text-primary-500">&middot;</span><span>13769 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">28 分钟</span>
+  <time datetime="2026-10-25T00:00:00&#43;00:00">25 October 2026</time><span class="px-2 text-primary-500">&middot;</span><span>14215 字</span><span class="px-2 text-primary-500">&middot;</span><span title="预计阅读">29 分钟</span>
   
 
   
@@ -773,6 +773,7 @@
         <li><a href="#支付业务调用流程">支付业务调用流程</a></li>
         <li><a href="#内网穿透">内网穿透</a></li>
         <li><a href="#websocket">WebSocket</a></li>
+        <li><a href="#报表导出">报表导出</a></li>
       </ul>
     </li>
     <li><a href="#java知识">Java知识</a>
@@ -826,6 +827,7 @@
         <li><a href="#支付业务调用流程">支付业务调用流程</a></li>
         <li><a href="#内网穿透">内网穿透</a></li>
         <li><a href="#websocket">WebSocket</a></li>
+        <li><a href="#报表导出">报表导出</a></li>
       </ul>
     </li>
     <li><a href="#java知识">Java知识</a>
@@ -2100,6 +2102,85 @@
 <li>推送通知不等于修改订单状态，订单数据仍由后端业务代码保存到数据库。</li>
 <li>连接可能断开，实际应用通常需要考虑心跳检测、断线重连，以及重连后查询遗漏的订单。</li>
 </ul>
+
+
+<h3 class="relative group">报表导出 
+    <div id="%E6%8A%A5%E8%A1%A8%E5%AF%BC%E5%87%BA" class="anchor"></div>
+    
+    <span
+        class="absolute top-0 w-6 transition-opacity opacity-0 ltr:-left-6 rtl:-right-6 not-prose group-hover:opacity-100">
+        <a class="group-hover:text-primary-300 dark:group-hover:text-neutral-700"
+            style="text-decoration-line: none !important;" href="#%E6%8A%A5%E8%A1%A8%E5%AF%BC%E5%87%BA" aria-label="锚点">#</a>
+    </span>        
+    
+</h3>
+<p>核心流程：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">读取 Excel 模板
+</span></span><span class="line"><span class="cl">    ↓
+</span></span><span class="line"><span class="cl">查询指定时间范围的业务数据
+</span></span><span class="line"><span class="cl">    ↓
+</span></span><span class="line"><span class="cl">使用 POI 将数据填入内存中的工作簿
+</span></span><span class="line"><span class="cl">    ↓
+</span></span><span class="line"><span class="cl">将工作簿写入 HTTP 响应输出流
+</span></span><span class="line"><span class="cl">    ↓
+</span></span><span class="line"><span class="cl">客户端接收并下载文件
+</span></span></code></pre></div><p>对应的核心代码：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-java" data-lang="java"><span class="line"><span class="cl"><span class="c1">// 1. 从类路径读取模板</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">InputStream</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getClass</span><span class="p">().</span><span class="na">getClassLoader</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="p">.</span><span class="na">getResourceAsStream</span><span class="p">(</span><span class="s">&#34;template/运营数据报表模板.xlsx&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 2. 将模板读取为内存中的工作簿</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">XSSFWorkbook</span><span class="w"> </span><span class="n">workbook</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">XSSFWorkbook</span><span class="p">(</span><span class="n">in</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 3. 获取工作表，填入已查询的业务数据</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">XSSFSheet</span><span class="w"> </span><span class="n">sheet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">workbook</span><span class="p">.</span><span class="na">getSheet</span><span class="p">(</span><span class="s">&#34;Sheet1&#34;</span><span class="p">);</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">sheet</span><span class="p">.</span><span class="na">getRow</span><span class="p">(</span><span class="n">3</span><span class="p">).</span><span class="na">getCell</span><span class="p">(</span><span class="n">2</span><span class="p">).</span><span class="na">setCellValue</span><span class="p">(</span><span class="n">businessData</span><span class="p">.</span><span class="na">getTurnover</span><span class="p">());</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="c1">// 4. 将工作簿写入 HTTP 响应</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w"></span><span class="n">workbook</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="na">getOutputStream</span><span class="p">());</span><span class="w">
+</span></span></span></code></pre></div><p>以上仅展示核心流程，实际代码还需要处理资源释放和异常。</p>
+<table>
+<thead>
+<tr>
+<th>知识点</th>
+<th>核心结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>POI 对象层级</td>
+<td><code>Workbook → Sheet → Row → Cell</code></td>
+</tr>
+<tr>
+<td>行列下标</td>
+<td>从 <code>0</code> 开始，<code>getRow(3)</code> 表示第 4 行</td>
+</tr>
+<tr>
+<td>获取与创建</td>
+<td><code>getRow/getCell</code> 获取已有对象，可能为 <code>null</code>；<code>createRow/createCell</code> 创建对象</td>
+</tr>
+<tr>
+<td>模板的作用</td>
+<td>提前设置格式和布局，Java 主要负责填数据</td>
+</tr>
+<tr>
+<td>内存与文件</td>
+<td>修改工作簿对象不会自动修改原模板，调用 <code>write()</code> 才会输出内容</td>
+</tr>
+<tr>
+<td>输入流</td>
+<td>将模板文件的数据读入程序</td>
+</tr>
+<tr>
+<td>输出流</td>
+<td>将程序中的数据写到外部；具体写到哪里取决于流的类型</td>
+</tr>
+<tr>
+<td>下载接口</td>
+<td><code>void</code> 只表示 Java 方法没有返回值，HTTP 响应仍可包含文件字节</td>
+</tr>
+</tbody>
+</table>
 
 
 <h2 class="relative group">Java知识 
