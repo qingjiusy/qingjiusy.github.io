@@ -30,6 +30,16 @@
     </item>
     
     <item>
+      <title>Stock</title>
+      <link>http://localhost:1313/tags/stock/</link>
+      <pubDate>Sat, 12 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/tags/stock/</guid>
+      <description></description>
+      
+    </item>
+    
+    <item>
       <title>Ai Infra</title>
       <link>http://localhost:1313/tags/ai-infra/</link>
       <pubDate>Sun, 06 Sep 2026 00:00:00 +0000</pubDate>

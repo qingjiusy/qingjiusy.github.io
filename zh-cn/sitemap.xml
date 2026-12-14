@@ -53,6 +53,28 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>http://localhost:1313/life/k_learning/</loc>
+    <lastmod>2026-09-12T00:00:00+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>http://localhost:1313/life/</loc>
+    <lastmod>2026-09-12T00:00:00+00:00</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+      rel="alternate"
+      hreflang="ja"
+      href="http://localhost:1313/ja/life/"
+    />
+    <xhtml:link
+      rel="alternate"
+      hreflang="zh-cn"
+      href="http://localhost:1313/life/"
+    />
+  </url>
+  <url>
     <loc>http://localhost:1313/coding/aiinfra_coding2/</loc>
     <lastmod>2026-09-06T00:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
@@ -255,22 +277,6 @@
     <lastmod>2025-02-21T00:00:00+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>http://localhost:1313/life/</loc>
-    <lastmod>2025-02-21T00:00:00+00:00</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-      rel="alternate"
-      hreflang="ja"
-      href="http://localhost:1313/ja/life/"
-    />
-    <xhtml:link
-      rel="alternate"
-      hreflang="zh-cn"
-      href="http://localhost:1313/life/"
-    />
   </url>
   <url>
     <loc>http://localhost:1313/life/self_introduction/</loc>

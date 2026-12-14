@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>股票 on QingJiu</title>
+    <link>http://localhost:1313/categories/%E8%82%A1%E7%A5%A8/</link>
+    <description>Recent content in 股票 on QingJiu</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <copyright>2026 清酒 转载请标明出处</copyright>
+    <lastBuildDate>Sat, 12 Sep 2026 00:00:00 +0000</lastBuildDate><atom:link href="http://localhost:1313/categories/%E8%82%A1%E7%A5%A8/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>k学习</title>
+      <link>http://localhost:1313/life/k_learning/</link>
+      <pubDate>Sat, 12 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/life/k_learning/</guid>
+      <description>blog</description>
+      
+    </item>
+    
+  </channel>
+</rss>

@@ -40,6 +40,16 @@
     </item>
     
     <item>
+      <title>k学习</title>
+      <link>http://localhost:1313/life/k_learning/</link>
+      <pubDate>Sat, 12 Sep 2026 00:00:00 +0000</pubDate>
+      
+      <guid>http://localhost:1313/life/k_learning/</guid>
+      <description>blog</description>
+      <media:content xmlns:media="http://search.yahoo.com/mrss/" url="http://localhost:1313/life/k_learning/featured.PNG" />
+    </item>
+    
+    <item>
       <title>C/C&#43;&#43; 基础知识坑</title>
       <link>http://localhost:1313/coding/aiinfra_coding2/</link>
       <pubDate>Sun, 06 Sep 2026 00:00:00 +0000</pubDate>
